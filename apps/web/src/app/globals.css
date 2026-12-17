@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@custom-variant dark (&:where(.dark,.dark *));
+:root {
+  color-scheme: light;
+  --background: #f5f8fa;
+  --card: #fff;
+  --foreground: #14283b;
+  --muted: #f5f8fa;
+  --neutral: #53677a;
+  --primary: #08786e;
+  --primary-foreground: #fff;
+  --accent: #def5ef;
+  --border: #dce5e9;
+  --error: #b72d40;
+  --success: #167050;
+  --warning: #93580a;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0c171e;
+  --card: #14242e;
+  --foreground: #f2f8fb;
+  --muted: #1b303b;
+  --neutral: #afc1ce;
+  --primary: #66e1cd;
+  --primary-foreground: #092b2a;
+  --accent: #193f40;
+  --border: #304651;
+  --error: #ff9eac;
+  --success: #68ddb0;
+  --warning: #fcd18b;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-neutral: var(--neutral);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: 'Inter Variable', Arial, sans-serif;
+  --shadow-panel: 0 2px 5px #142d3c05, 0 6px 20px #142d3c03;
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+  button:enabled,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+}
+@layer components {
+  .control {
+    @apply h-11 w-full min-w-0 rounded-lg border bg-card px-3 text-base transition-shadow placeholder:text-neutral/80 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/15 focus-visible:outline-none aria-invalid:border-error md:text-sm;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-7 lg:px-10;
+  }
+  .panel {
+    @apply rounded-2xl border bg-card shadow-panel;
+  }
+  .dialog {
+    @apply fixed top-1/2 left-1/2 z-50 max-h-[92dvh] w-[calc(100%-2rem)] max-w-lg -translate-1/2 overflow-y-auto rounded-2xl bg-card p-6 shadow-xl duration-200 data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95;
+  }
+  .overlay {
+    @apply fixed inset-0 z-40 bg-slate-950/45 duration-200 data-[state=open]:animate-in data-[state=open]:fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
