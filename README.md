@@ -7,7 +7,7 @@ A clinic directory for two roles. Both can search, sort and inspect records. Adm
 From an existing checkout, run the last command below. For a new checkout, replace the source with the local repository path or Git URL. Docker Desktop or Docker Engine with Compose v2 is sufficient. No host Node installation or environment file is required.
 
 ```sh
-git clone "/path/to/repository" careline
+git clone https://github.com/iampanthera/careline.git careline
 cd careline
 docker compose up --build
 ```
