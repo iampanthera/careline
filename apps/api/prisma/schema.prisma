@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model RolePolicy {
+  role        Role     @id
+  permissions String[] @default([])
+  users       User[]
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(USER)
+  policy       RolePolicy @relation(fields: [role], references: [role], onDelete: Restrict, onUpdate: Restrict)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Patient {
+  id          String    @id @default(uuid()) @db.Uuid
+  firstName   String
+  lastName    String
+  email       String    @unique
+  phoneNumber String
+  dob         DateTime  @db.Date
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  version     Int       @default(1)
+
+  @@index([lastName, id])
+  @@index([deletedAt])
+}
